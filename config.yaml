@@ -1,0 +1,13 @@
+sessions:
+  timeout: 10s
+
+warehouse:
+  driver: clickhouse
+  clickhouse:
+    host: clickhouse
+    port: "9000"
+    database: analyticsgo
+    username: default
+    password: "verySecuredDatabase"
+
+protocol: ga4

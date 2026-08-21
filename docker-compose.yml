@@ -1,0 +1,42 @@
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: clickhouse
+    restart: unless-stopped
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+    environment:
+      - CLICKHOUSE_DB=d8a
+      - CLICKHOUSE_USER=default
+      - CLICKHOUSE_PASSWORD=verySecuredDatabase
+    networks:
+      - analyticsgo-network
+
+  analyticsgo:
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: analyticsgo
+  container_name: analyticsgo
+  restart: unless-stopped
+  ports:
+    - "8080:8080"
+  volumes:
+    - ./config.yaml:/config.yaml:ro
+    - analyticsgo-data:/storage
+  command: server --config /config.yaml
+  networks:
+    - analyticsgo-network
+  depends_on:
+    - clickhouse
+
+networks:
+  analyticsgo-network:
+    driver: bridge
+
+volumes:
+  analyticsgo-data:
+  analyticsgo-clickhouse-data:

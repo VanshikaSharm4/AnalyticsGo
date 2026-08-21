@@ -1,0 +1,31 @@
+{
+    "go.lintTool": "golangci-lint-v2",
+    "go.lintOnSave": "package",
+    "go.lintFlags": [
+        "--config=${workspaceFolder}/.golangci.yml"
+    ],
+    "editor.formatOnSave": true,
+    "[go]": {
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "always"
+        }
+    },
+    "go.testTimeout": "30s",
+    "go.testEnvVars": {},
+    "go.testFlags": [],
+    "eslint.workingDirectories": [
+        "./js/web-tracker"
+    ],
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[html]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit"
+    }
+}
